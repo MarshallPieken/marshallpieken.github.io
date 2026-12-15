@@ -1,6 +1,6 @@
 ---
-title: 'First Essay'
-description: 'This is interesting, is this text a subtitle?'
+title: 'First Post'
+description: 'Basic introduction to my intentions'
 pubDate: '9 Dec 2026'
 heroImage: '../../assets/blog-placeholder-3.jpg'
 ---

@@ -1,8 +1,8 @@
 ---
-title: 'Second post'
-description: 'Lorem ipsum dolor sit amet'
-pubDate: 'Jul 15 2022'
-heroImage: '../../assets/blog-placeholder-4.jpg'
+title: 'Simulated Embedded Workspace Setup'
+description: 'Invovles QEMU setup, mistakes, and buildroot for amulating ARM images.'
+pubDate: '14 December 2026'
+heroImage: ''
 ---
 
 # Notes for ARM & Aarch64 CPU Emulation in QEMU
@@ -125,4 +125,4 @@ The next post will be about making the CMake tooolchain, as well as a bare-metha
     • https://www.qemu.org/docs/master/system/gdb.html
     • https://sourceware.org/gdb/current/onlinedocs/gdb.html/Connecting.html 
     • https://sourceware.org/gdb/current/onlinedocs/gdb.html/ARM.html
-    • https://cmake.org/cmake/help/latest/index.html
+    • https://cmake.org/cmake/help/latest/index.htmle
