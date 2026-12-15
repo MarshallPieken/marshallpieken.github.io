@@ -6,58 +6,52 @@ import Layout from '../layouts/BlogPost.astro';
 <Layout
 	title="About Me"
 	description=""
-	pubDate={new Date('9 December 2026')}
+	pubDate={new Date('15 December 2026')}
 	heroImage={AboutHeroImage}
 >
-	<p>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-		labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-		viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-		adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-		et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-		vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-		sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
-	</p>
+<p>	<a href="https://github.com/MarshallPieken">Github</a> | <a href="https://linkedin.com/in/alex-pieken">LinkedIn</a> </p>
 
 	<p>
-		Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-		tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-		blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-		porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-		massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-		Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-		bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-		massa massa ultricies mi.
+		Hello! is an intelligence-focused, cyber-specialized candidate with a military background in SIGINT and all-source intelligence who
+		is constantly improving various skillsets to become as effective as possible in building adversarial domain awareness. Demonstrated
+		tenacity through a history of mentoring sailors and junior intelligence professionals, defining policy and management implementations,
+		and breaking into new technical subdisciplines purely through self-study and peer collaboration. I'm currently performing research in RF
+		fingerprinting of drones through signals analysis. I am also pursuing Computer Network Operations and software development specialty competence 
+		while on track for a master’s in cybersecurity at Marshall University.
+		
+		When I am not vying for the resume bullets above, I am outdoors: I'm attracted to pretty much any sport which lets me go up and down mountains, 
+		including rock climbing, ice climbing, and skiing (backcountry & on-piste).
+
+		Below are some of the more notable things I've been able to accomplish in the past few months, as well as more of my background.
 	</p>
 
-	<p>
-		Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-		suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-		nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-		turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-		dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-		semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-		vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-		facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-		vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-		urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-	</p>
+	<h2>Projects</h2>
+	<p>These are examples of things I have built and contributed to through coursework, research, and simple self-interest. I love learning how things work, and it turns out all of the fields I've been diving into have a seemingly insurmontable depth, making them both infinitely frustrating and infinitely rewarding.</p>
+	<dl> 
+		<dt>AWGN-persistent transmission simulation</dt>
+			<dd>- A method of transmitting bits across an AWGN-jammed frequency range to another receiver for decoding via _.</dd>
+			<dd>- Built in GNU Radio.</dd>
+		<dt>Parieta: a cloud-hybrid signals collection & processing distributed system</dt>
+			<dd>- Remotely configurable collection nodes capture, slice, and process bursts before dropping them into an AWS topology.</dd>
+			<dd>- An S3 bucket acquires the bursts & their generated data, passes all of it through an SQS buffer into ingestion processing scripts to attach metadata before it's dropped into a DynamoDB database.</dd>
+			<dd>- An EC2 hosts the ingestion processing scripts as well as a full-stack web application whose frontend & backend are segmented by a FastAPI endpoint.</dd>
+			<dd>- Inbound traffic passes through Route53 resolution, an AWS WAF & Shield, an ALB, and an nginx reverse proxy to append security headers & drop insecure traffic before hitting the webapp.</dd>
+			<dd>- Cloud traffic is monitored with Cloudwatch and GuardDuty.</dd>
+		<dt>A QEMU-emulated embedded distributed system</dt>
+			<dd>- Involves emulating ARM Cortex-M4 & -M55 microprocessors, as well as an AArch64-A9, for learning how they interact with one another.</dd>
+			<dd>- Also involves writing my own embedded software and its compilation & linker scripts via CMake and .ld files.</dd>
+		<dt>Other Projects</dt>
+	</dl>
+
+	<h1>Degrees</h1>
+	<dl>
+		<dd>Bachelor's of Science & Business Administration, Global Supply Chain Management | West Virginia University</dd>
+		<dd>Master's of Science in Cybersecurity | Marshall University | December 2027</dd>
+	</dl>
 
 	<p>
-		Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-		viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-		scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-		gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-		pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-		blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-		cursus metus aliquam eleifend mi.
+		right now I am working on the embedded distributed system development porject, whose progress you can read about in the blog posts on this site. I'm aslo 
+		starting to get into simple game development - more to come on that soon!
 	</p>
 
-	<p>
-		Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-		nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-		tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-		ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-		proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-	</p>
 </Layout>
