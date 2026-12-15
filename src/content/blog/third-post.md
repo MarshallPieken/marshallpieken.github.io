@@ -16,3 +16,6 @@ Today my goal is to boot test the ARM Cortex-M4 and M55 CPUs, simulated in QEMU.
 ARM documentation with a convenient tutorial on making an embedded Hello World program:
 - https://learn.arm.com/learning-paths/embedded-and-microcontrollers/bare-metal/hello/ 
 
+A cortexm Github repository to reference for my own toolchain:
+- https://github.com/cortexm/baremetal
+

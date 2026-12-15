@@ -112,17 +112,27 @@ The Cortex-M4 & M55 simulations do not have their own images. Instead of acquiri
 
 The next post will be about making the CMake tooolchain, as well as a bare-methal `hello.c` file and its linker script for running on the QEMU-emulated Cortex M4 and M55 CPUs which we've been setting up in this post. Cheers!
 
-## Sources
+### Sources
 ---
 
-    • https://en.wikipedia.org/wiki/ARM_Cortex-M
-    • https://en.wikipedia.org/wiki/Register-transfer_level
-    • https://learn.arm.com/install-guides/gcc/arm-gnu/
-    • https://www.qemu.org/docs/master/devel/testing/main.html#qemu-iotests
-    • https://community.arm.com/cfs-file/__key/telligent-evolution-components-attachments/01-2142-00-00-00-00-52-96/White-Paper-_2D00_-Cortex_2D00_M-for-Beginners-_2D00_-2016-_2800_final-v3_2900_.pdf
-    • https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Introduction?tocId=Hf6C7Oo5ABvv2hkWRoiihQ 
-    • https://support.arm.com/documentation/100511/latest/ 
-    • https://www.qemu.org/docs/master/system/gdb.html
-    • https://sourceware.org/gdb/current/onlinedocs/gdb.html/Connecting.html 
-    • https://sourceware.org/gdb/current/onlinedocs/gdb.html/ARM.html
-    • https://cmake.org/cmake/help/latest/index.htmle
+• https://en.wikipedia.org/wiki/ARM_Cortex-M
+
+• https://en.wikipedia.org/wiki/Register-transfer_level
+
+• https://learn.arm.com/install-guides/gcc/arm-gnu/
+
+• https://www.qemu.org/docs/master/devel/testing/main.html#qemu-iotests
+
+• https://community.arm.com/cfs-file/__key/telligent-evolution-components-attachments/01-2142-00-00-00-00-52-96/White-Paper-_2D00_-Cortex_2D00_M-for-Beginners-_2D00_-2016-_2800_final-v3_2900_.pdf
+
+• https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Introduction?tocId=Hf6C7Oo5ABvv2hkWRoiihQ 
+
+• https://support.arm.com/documentation/100511/latest/ 
+
+• https://www.qemu.org/docs/master/system/gdb.html
+
+• https://sourceware.org/gdb/current/onlinedocs/gdb.html/Connecting.html 
+
+• https://sourceware.org/gdb/current/onlinedocs/gdb.html/ARM.html
+
+• https://cmake.org/cmake/help/latest/index.htmle
