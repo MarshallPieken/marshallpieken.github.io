@@ -1,11 +1,11 @@
 ---
-title: 'Simulated Embedded Workspace Setup'
+title: 'Embedded Workspace Setup'
 description: 'Invovles QEMU setup, mistakes, and buildroot for amulating ARM images.'
 pubDate: '14 December 2026'
 heroImage: ''
 ---
 
-# Notes for ARM & Aarch64 CPU Emulation in QEMU
+# ARM & Aarch64 CPU Emulation in QEMU
 
 ## Purpose
 ---
