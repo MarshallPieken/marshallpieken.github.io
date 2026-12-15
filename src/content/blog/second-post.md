@@ -88,7 +88,7 @@ s30=00000000 s31=00000000 d15=0000000000000000
 FPSCR: 00000000
 Aborted (core dumped)
 ```
-Well that didn't work, but at least QEMU came back correct. It turns out I need to actually acquire and build the images themselves, and these QEMU options are simply QEMU's compatibility with them, allowing you to run images as these devices, granted you have their images. I went ahead and used Buildroot to run an aarch64 A9 embedded CPU. Upon cloning it (), I ran `make manuconfig` and up came the menu in the image below.
+Well that didn't work, but at least QEMU came back correct. It turns out I need to actually acquire and build the images themselves, and these QEMU options are simply QEMU's compatibility with them, allowing you to run images as these devices, granted you have their images. I went ahead and used Buildroot to run an aarch64 A9 embedded CPU. Upon cloning it I ran `make menuconfig` and up came the menu in the image below.
 
 ![Buildroot menu config top-level menu](../../assets/buildroot-menuconfig.png)
 
