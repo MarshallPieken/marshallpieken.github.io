@@ -2,7 +2,7 @@
 title: 'First Embedded Program and Build'
 description: 'A Simple embedded Hello World program on a QEMU-simulated ARM Cortex-M4 chip.'
 pubDate: '18 December 2026'
-heroImage: ''
+heroImage: '../../assets/an386-system-overview.png'
 ---
 
 For boot-testing my ARM Cortext-M4 QEMU image - This also turned out to be a fantastic opportunity to write my own embedded source code and modified linker script. Since I've never programmed in C++ before, I get to start this from bare scratch. If you want to see how I set up the QEMU emulation testbed, feel free to skim my second post on this blog. 
@@ -101,7 +101,7 @@ INCLUDE "ld/_sram.ld"
 ```
 The changes here include the `ORIGIN` of `FLASH` to `0x00000000`, since the ARM Cortex-M4 SMM on V2M-MPS2 manual, section 3.1 (the memory map) shows that its addressing start at 0x0. I also altered `FLASH`'s `LENGTH` to `64K`. This is specified in table 3.1 of the same document, shown below:
 
-![ZBTSRAM1 64-bit flash memory image](../../asssets/ZBTSRAM1.png)
+![ZBTSRAM1 64-bit flash memory image](../../assets/ZBTSRAM1.png)
 
 _flash.ld and _sram.ld remained the same.
 
