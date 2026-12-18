@@ -23,13 +23,13 @@ I'll get more into it below, for building main.cpp's mapping & logic, as well as
 ### main.cpp
 I templated off of _ for this as well- but with a few twists. I had to identify the register mappings specific to the ARM Cortex-M4's chip, as well as the AN386's infrastructure. The CMSDK ABP subsystem, section 3.6 of the AN386 Application Note, lists UART0 at address _: I decided to use this for my communications to the host machine via QEMU, and thus based my register mappings off it. I was able to base this judgement off of fogure 3-2 - the AN386's System Overview, also shown below.
 
-![AN386_system_overview](assets/an386-system-overview.png)
+![AN386_system_overview](../../assets/an386-system-overview.png)
 
 The parts I was focused on here are the Cortex-M4 and the CMSDK ABP Subsystem, within the gray CMSDK system block. The CMSDK SBP Subsystem has the 5 UART TX/RX interfaces which I communicate with the M4's System interface on in this program.
 
 In particular, I'm using four ABP UART memory mappings: DATA, STATE, CTRL, and BAUDDIV. Table 4-7, in section 4.3.1 in the Cortex-M System Design Kit shows their bit mappings:
 
-![Table-4-7-ABP--UART-memory-map](assets/Table-4-7-ABP--UART-memory-map.png)
+![Table-4-7-ABP--UART-memory-map](../../assets/Table-4-7-ABP--UART-memory-map.png)
 
 Each of their bit positions for their flags, in the Description column, are what I was able to achieve main.cpp functionality with: We'll get into it below. 
 
@@ -101,7 +101,7 @@ INCLUDE "ld/_sram.ld"
 ```
 The changes here include the `ORIGIN` of `FLASH` to `0x00000000`, since the ARM Cortex-M4 SMM on V2M-MPS2 manual, section 3.1 (the memory map) shows that its addressing start at 0x0. I also altered `FLASH`'s `LENGTH` to `64K`. This is specified in table 3.1 of the same document, shown below:
 
-![ZBTSRAM1 64-bit flash memory image](asssets/ZBTSRAM1.png)
+![ZBTSRAM1 64-bit flash memory image](../../asssets/ZBTSRAM1.png)
 
 _flash.ld and _sram.ld remained the same.
 
