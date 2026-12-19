@@ -1,8 +1,8 @@
 ---
-title: 'My goals'
+title: 'My Goals with this Website'
 description: 'Basic introduction to my intentions'
 pubDate: '9 Dec 2026'
-heroImage: '../../assets/blog-placeholder-3.jpg'
+heroImage: ''
 ---
 
 <!--The title is effectively a H1 (one hashtag) header. Others should be smaller.-->
