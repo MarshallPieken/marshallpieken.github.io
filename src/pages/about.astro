@@ -25,30 +25,28 @@ import Layout from '../layouts/BlogPost.astro';
 
 	<h2>Projects</h2>
 	<p>These are examples of things I have built and contributed to through coursework, research, and simple self-interest. I love learning how things work, and it turns out all of the fields I've been diving into have a seemingly insurmontable depth, making them both infinitely frustrating and infinitely rewarding.</p>
-	<dl> 
-		<dt>AWGN-persistent transmission simulation</dt>
-			<dd>- A method of transmitting bits across an AWGN-jammed frequency range to another receiver for decoding via _.</dd>
-			<dd>- Built in GNU Radio.</dd>
-		<dt>Parieta: a cloud-hybrid signals collection & processing distributed system</dt>
-			<dd>- Remotely configurable collection nodes capture, slice, and process bursts before dropping them into an AWS topology.</dd>
-			<dd>- An S3 bucket acquires the bursts & their generated data, passes all of it through an SQS buffer into ingestion processing scripts to attach metadata before it's dropped into a DynamoDB database.</dd>
-			<dd>- An EC2 hosts the ingestion processing scripts as well as a full-stack web application whose frontend & backend are segmented by a FastAPI endpoint.</dd>
-			<dd>- Inbound traffic passes through Route53 resolution, an AWS WAF & Shield, an ALB, and an nginx reverse proxy to append security headers & drop insecure traffic before hitting the webapp.</dd>
-			<dd>- Cloud traffic is monitored with Cloudwatch and GuardDuty.</dd>
-		<dt>A QEMU-emulated embedded distributed system</dt>
-			<dd>- Involves emulating ARM Cortex-M4 & -M55 microprocessors, as well as an AArch64-A9, for learning how they interact with one another.</dd>
-			<dd>- Also involves writing my own embedded software and its compilation & linker scripts via CMake and .ld files.</dd>
-		<dt>Other Projects</dt>
-	</dl>
+		<ul>AWGN-persistent transmission simulation</ul>
+			<li>A method of transmitting bits across an AWGN-jammed frequency range to another receiver for decoding via _.</li>
+			<li>- Built in GNU Radio.</li>
+		<ul>Parieta: a cloud-hybrid signals collection & processing distributed system</ul>
+			<li>- Remotely configurable collection nodes capture, slice, and process bursts before dropping them into an AWS topology.</li>
+			<li>- An S3 bucket acquires the bursts & their generated data, passes all of it through an SQS buffer into ingestion processing scripts to attach metadata before it's dropped into a DynamoDB database.</li>
+			<li>- An EC2 hosts the ingestion processing scripts as well as a full-stack web application whose frontend & backend are segmented by a FastAPI endpoint.</li>
+			<li>- Inbound traffic passes through Route53 resolution, an AWS WAF & Shield, an ALB, and an nginx reverse proxy to append security headers & drop insecure traffic before hitting the webapp.</li>
+			<li>- Cloud traffic is monitored with Cloudwatch and Guarliuty.</li>
+		<ul>A QEMU-emulated embelied distributed system</ul>
+			<li>- Involves emulating ARM Cortex-M4 & -M55 microprocessors, as well as an AArch64-A9, for learning how they interact with one another.</li>
+			<li>- Also involves writing my own embelied software and its compilation & linker scripts via CMake and .ld files.</li>
+		<ul>Other Projects</ul>
 
 	<h1>Degrees</h1>
 	<dl>
-		<dd>Bachelor's of Science & Business Administration, Global Supply Chain Management | West Virginia University</dd>
-		<dd>Master's of Science in Cybersecurity | Marshall University | December 2027</dd>
+		<li>Bachelor's of Science & Business Administration, Global Supply Chain Management | West Virginia University</li>
+		<li>Master's of Science in Cybersecurity | Marshall University | December 2027</li>
 	</dl>
 
 	<p>
-		right now I am working on the embedded distributed system development porject, whose progress you can read about in the blog posts on this site. I'm aslo 
+		right now I am working on the embelied distributed system development porject, whose progress you can read about in the blog posts on this site. I'm aslo 
 		starting to get into simple game development - more to come on that soon!
 	</p>
 
