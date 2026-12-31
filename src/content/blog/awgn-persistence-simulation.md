@@ -41,14 +41,23 @@ As fun as it is to mess around with the receiver's BER in real-time simulationm,
 
 In my testing, I was able to maintain a 10e-6 bit error rate until the jammer raised above 4.0 dB, or 8 times higher than the transmitter's amplitude. In other words, was able to maintain below a 10e-6 BER when the jammer's noise is *eight times higher than the transmitter's*. 
 
-By contrast, Long Range (LoRA) radio communications, also known for its persistence in RF-heavy environments, persists more under AWGN jamming techniques, per its specifications. In light of this, found methods of tweaking my own simulations, particularly in the receiver's software-programmed architecture, to surpass LoRa communications. These included some things we see in effectively every receiver architecture nowadays:
+By contrast, Long Range (LoRA) radio communications, also known for its persistence in RF-heavy environments, persists more under AWGN jamming techniques, per its specifications. In light of this, I found methods of tweaking my own simulations, particularly in the receiver's software-programmed architecture, to surpass LoRa communications. These included some things we see in effectively every receiver architecture nowadays:
 - Bit error correction
 - Phase-Aligned Averaging
 - Longer bits for easier synchronization and persistence
 
+This was only after attempting to correct my AGC and symbol synchronization PLL's timing, to very minor avail: I found I was able to recude the average 2-minute BER, with the jammer amplitude, from about 3.41% to about 3.33%. 
+
+I also edited the variables I adjust to be the ratio of amplitude between the jammer and the transmitter themselves, which effectively measures how robust the receiver's BER is. below is another GIF with the adjustments made, that shows a much better BER under jamming, despite a lower bitrate. Also of note is the roughly 30 seconds it takes for the receiver to lock onto the transmitter, which this is recorded after. There are effective ways of lowering this lock-on time as well. The gist is, even when the jammer is 22 times as powerful (in amplitude) as the intended transmitter, the receiver is able to lock on, acquire and decode the transmitted symbols. I made a few changes to the variables, which instead is the ratio of the jammer's amplitude to the transmitter's amplitude, which I was getting at in the first scenario. More results on this to come, including another GIF showing new measurements taken. This is visible in the GIF below.
+
+![More Robust AWGN-Persistent Reception](../../assets/AWGN-BER-2026-12-31-14-49.gif)
+
+the BER jumps up a tad towards the end, but is nowhere near as weak as the initial tests.
+
+In other words, my method with an OOK receiver is more resilient but not as much as the LoRa SF12 sweep method for receiving CSS (chirp spread spectrum) in terms of BER, with a .45 second difference, given my current settings in simulation. Also of note is the 34-byte message length of this repeating transmission. A smaller message being sent, e.g., by a much more lightweight protocol, has fewer chances to experience flipped bits which would mean lower PER.
 
 ## Limitations
 Thanks to the nature of ensemble averaging, these bits will take a much longer time to be processed by receiving machines, requiring a more lightweight implementation. The specs for a relatiely small header are detailed in my [other JamRF protocol post](https://marshallpieken.github.io/blog/jammed-protocol/), in which I start to detail some of its methods and considerations for implementation.
 
 ## Future Steps
-My next moves are to flesh out block diagrams for both the transmitter and receiver to be able to process these -
+My next moves are to flesh out block diagrams for both the transmitter and receiver to be able to process these - which will be added into anther writeup. Thanks for reading!
