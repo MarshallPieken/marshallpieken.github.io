@@ -6,7 +6,7 @@ heroImage: ''
 ---
 
 <!--The title is effectively a H1 (one hashtag) header. Others should be smaller.-->
-## Learning microprocessor architectures
+## Learning Microprocessor Architectures
 In particular, I'm learning the protocols, interfaces, and various mappings for ARM architectures. In my writeus you will see I am targeting the ARM Cortex-M4, Cortex-M7, Cortex-M55, and Cortex-A9 prcessors. I intend too boot these in QEMU, per chosen board specications to interact with them over UART: You can see in [my first build](https://marshallpieken.github.io/blog/third-post/) that I used an SN386 baord for emlation.
 
 ## Learning C and C++ 
