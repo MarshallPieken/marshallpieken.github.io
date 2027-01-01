@@ -17,7 +17,7 @@ The steps, without questionable handwriting:
 3) Server ACKs (acknowledges) comms over jammed protocol to other device
 4) commands, control, and data telemetry transmissions resume. 
 
-In essence, upon detecting that its has become jammed, a device switches to this protocol and sends out a JAM packet with the ACK flag flipped. This then triggers the receiving device, specified by the destination, to then receive and transmit via this protocol with the jammed device. Since this effectively works as a frame for other protocols, this can simply be wrapped as a frame around other telemetry for devices to communicate.
+In essence, upon detecting that its has become jammed, a device switches to this protocol and sends out a JAM packet with the SYN flag flipped. This then triggers the receiving device, specified by the destination, to then receive and transmit via this protocol with the jammed device. Since this effectively works as a frame for other protocols, this can simply be wrapped as a frame around other telemetry for devices to communicate.
 
 Though I drew this up with a basic server-device communication sequence in which the device becomes jammed and notifies the server, though the function of the jammed devices, regardless of their communications, is agnostic to this protocol in particular.
 
@@ -33,7 +33,7 @@ Below is the general construction of a jammed-RF frame. Including the preamble, 
 | Source | 4 | Transmitter identifying itself |
 | Packet Type & Flags | 8 | Message purpose indication & session actions |
 | Packet Number | 32 | Assuring integrity of message order |
-| Payload | 32 | Paylaod within the frame |
+| Payload | 32 | Payload within the frame |
 | Authentication Tag | 32 | Integrity assurance |
 
 Note that the packet types and flags, for instance, have room allocated in their header fields for furhter implementations or system-specific implementations in the future.
@@ -57,9 +57,14 @@ Both of these fields are used in conjunction with one another to indicate priori
 
 As is demonstrated in the whiteboraded handshake above, these are combined with one another to create various combinations of messages.
 
-If a no-drop packet is dropped five times in a row, for instance, a connection reset must be issued. JAM handshakes also occur not only upon switching communication modes, but also at regular periodic intervals for communciations assurance.
+If a no-drop packet is dropped five times in a row, a connection reset must be issued. JAM handshakes also occur not only upon switching communication modes, but also at regular periodic intervals for communciations assurance.
 
 ## Security Considerations
-Encryption can be achieved in a lightweight sense through the use of pre-shared keys on each device in the distributed system of concern, which administrators would have to rotate & test every so often. There are also a number of encryption protocols to consider here, including DMR's stream or block cipher with an output feedback mode, or a diffie-hellman KX can work as well. Otherwise, system-native encryption can take place within the frame as well, leaving the JamRF frame unencrypted.
+Encryption can be achieved in a lightweight sense through the use of pre-shared keys on each device in the distributed system of concern, which device administrators would have to rotate & test periodically. There are also a number of encryption protocols to consider here, including DMR's stream or block cipher with an output feedback mode, or a diffie-hellman key exchange can theoretically work as well, pending system link budgeting and timing requirements. System-native encryption can take place within the frame as well, leaving the JamRF frame unencrypted.
 
-Other offensive-based questions include spoofing and replay attacks - the packet number is effectively a weak mitigation to blind mid-data transfer replay attacks, while an authentication tag can effectively prevent the victim's PLL from locking on to an adversary's garbage transmission upon reception. I'll include these in a future update to this post.
+Other offensive-based questions include spoofing and replay attacks - the packet number is effectively a weak mitigation to blind mid-data transfer replay attacks, while an authentication tag can effectively prevent the victim's PLL from locking on to an adversary's garbage transmission upon reception.
+
+## Furhter Improvements
+First off is fleshing out the internal structure for JamRF's Authentication Tag feature. I also need to pick a lightweight yet robust encryption method for the protocol.
+
+More requirements will also be identified as the protocol goes into implementation on a testbed of my making, which I can then leverage to test various offensive methods against it and determine how to make it more resilient in adversarial environments.
